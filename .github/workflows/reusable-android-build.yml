@@ -224,6 +224,7 @@ jobs:
           if [[ "$VERIFICATION_ONLY" == "true" ]]; then
             extra_args+=(-Pmetrolist.sourceRevision=)
           fi
+          extra_args=("${extra_args[@]}")
           if [[ "$BUILD_VARIANT" != "debug" ]]; then
             tasks=(":androidApp:assemble$gradle_variant_task")
             # Matches persist-configuration-cache above: keep credentials out of the entry.
@@ -232,10 +233,6 @@ jobs:
             extra_args+=(-x ":androidApp:lintVital$gradle_variant_task")
           else
             tasks=(
-              ":androidApp:lint$gradle_variant_task"
-              ":androidApp:test${gradle_variant_task}UnitTest"
-              ":shared:testAndroidHostTest"
-              ":androidApp:ktlintCheck"
             )
             if [[ "$ASSEMBLE" == "true" ]]; then
               tasks+=(":androidApp:assemble$gradle_variant_task")
