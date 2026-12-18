@@ -201,6 +201,7 @@ import com.metrolist.shared.constants.RemoteApiClientsKey
 import com.metrolist.shared.constants.RemoteApiEnabledKey
 import com.metrolist.shared.constants.RemoteApiMcpEnabledKey
 import com.metrolist.shared.constants.RemoteApiPortKey
+import com.metrolist.shared.constants.LockScreenPlayerKey
 import com.metrolist.shared.constants.ReplaceSystemPreviousWithLikeKey
 import com.metrolist.shared.constants.ResumeOnBluetoothConnectKey
 import com.metrolist.shared.constants.ResumeOnOpenModeKey
@@ -562,6 +563,7 @@ class Settings(
     var podcastSeekOnSkip by preference(PodcastSeekOnSkipKey, false)
     var pauseOnMute by preference(PauseOnMuteKey, false)
     var replaceSystemPreviousWithLike by preference(ReplaceSystemPreviousWithLikeKey, false)
+    var lockScreenPlayer by preference(LockScreenPlayerKey, true)
     var resumeOnBluetoothConnect by preference(ResumeOnBluetoothConnectKey, false)
     var stopMusicOnTaskClear by preference(true)
     var githubNTransformEnabled by preference(GitHubNTransformEnabledKey, false)

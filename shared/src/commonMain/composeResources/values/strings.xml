@@ -3245,6 +3245,10 @@
     <string name="resume_on_bluetooth_connect_desc">Resume paused playback when a Bluetooth audio device connects while the player is running.</string>
     <string name="replace_system_previous_with_like">Replace Previous with Like</string>
     <string name="replace_system_previous_with_like_desc">Put Like in the main Android media controls. Previous moves to extra actions and may be hidden on some devices.</string>
+    <string name="lock_screen_player">Lock screen player</string>
+    <string name="lock_screen_player_desc">Show a full-screen player with track controls when you turn the screen on while music is playing and the device is locked. Needs the full-screen notifications permission on Android 14 and later.</string>
+    <string name="lock_screen_player_channel_name">Lock screen player</string>
+    <string name="lock_screen_player_unlock_hint">Swipe up to unlock</string>
     <!-- Translators: Option or section label for keep screen on when player is expanded in the settings. -->
     <string name="keep_screen_on">Keep screen on</string>
     <string name="keep_screen_on_both">%1$s + %2$s</string>

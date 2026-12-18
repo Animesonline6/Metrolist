@@ -424,6 +424,12 @@ internal fun SettingsUiRegistryBuilder.registerPlaybackSettings(host: SharedSett
                         description = stringResource(Res.string.replace_system_previous_with_like_desc),
                         checked = settings.replaceSystemPreviousWithLike,
                     ) { settings.replaceSystemPreviousWithLike = it }
+                    switch(
+                        id = "lockScreenPlayer",
+                        title = stringResource(Res.string.lock_screen_player),
+                        description = stringResource(Res.string.lock_screen_player_desc),
+                        checked = settings.lockScreenPlayer,
+                    ) { settings.lockScreenPlayer = it }
                 }
                 switch(
                     id = "resumeOnBluetoothConnect",

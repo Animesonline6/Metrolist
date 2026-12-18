@@ -62,6 +62,7 @@ import com.google.common.util.concurrent.ListenableFuture
 import com.metrolist.android.App
 import com.metrolist.android.MainActivity
 import com.metrolist.android.R
+import com.metrolist.android.lockscreen.LockScreenPlayerLauncher
 import com.metrolist.android.cast.AndroidMdnsCastDiscovery
 import com.metrolist.android.constants.MediaSessionConstants
 import com.metrolist.android.data.PlayHistoryRepository
@@ -375,6 +376,11 @@ class MusicService :
     private val musicVideoResolver: MusicVideoResolver by inject()
     private val database: MusicDatabase by inject()
     private val widgetManager: MetrolistWidgetManager by inject()
+    private val lockScreenPlayerLauncher: LockScreenPlayerLauncher by lazy {
+        LockScreenPlayerLauncher(this) {
+            player.isPlaying.value || castManager.state.value.let { cast -> cast.isConnected && cast.isPlaying }
+        }
+    }
 
     lateinit var player: AndroidPlaybackPlayer
         private set
@@ -854,6 +860,7 @@ class MusicService :
         running.value = true
         observeServiceLifetime()
         observeListenTogetherForegroundDemand()
+        lockScreenPlayerLauncher.register()
         // Registration reports existing devices too; only a later connection should resume playback.
         audioManager.getDevices(AudioManager.GET_DEVICES_OUTPUTS).mapTo(connectedAudioOutputs) { it.id }
         audioManager.registerAudioDeviceCallback(audioDeviceCallback, mainHandler)
@@ -3806,6 +3813,7 @@ class MusicService :
     override fun onDestroy() {
         isDestroying = true
         isRunning = false
+        runCatching { lockScreenPlayerLauncher.unregister() }
         if (!::player.isInitialized) {
             podcastWriterScope.cancel()
             serviceScope.cancel()
