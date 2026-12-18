@@ -70,11 +70,15 @@ class LockScreenPlayerLauncher(
             Intent(context, LockScreenPlayerActivity::class.java)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NO_ANIMATION)
 
-        if (!postFullScreenNotification(activityIntent)) {
-            runCatching { context.startActivity(activityIntent) }
-                .onFailure { Timber.tag(TAG).d(it, "Direct lock screen player start was blocked") }
-        }
+        // "Display over other apps" exempts the app from background activity start limits, so try it first.
+        if (android.provider.Settings.canDrawOverlays(context) && startDirect(activityIntent)) return
+        if (!postFullScreenNotification(activityIntent)) startDirect(activityIntent)
     }
+
+    private fun startDirect(activityIntent: Intent): Boolean =
+        runCatching { context.startActivity(activityIntent) }
+            .onFailure { Timber.tag(TAG).d(it, "Direct lock screen player start was blocked") }
+            .isSuccess
 
     private fun postFullScreenNotification(activityIntent: Intent): Boolean {
         val manager = NotificationManagerCompat.from(context)
