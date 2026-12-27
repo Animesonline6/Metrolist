@@ -327,7 +327,9 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             ndk.debugSymbolLevel = "FULL"
-            manifestPlaceholders["appLabel"] = "@string/app_name"
+            // Personal fork: different package and label so it installs next to the official Metrolist.
+            applicationIdSuffix = ".kleu"
+            manifestPlaceholders["appLabel"] = "Metrolist Kleu"
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
